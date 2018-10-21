@@ -20,19 +20,19 @@ There is also one other folder named "ext". This folder contains all necessary l
 Each of the algorithm folders contains:
 * src - folder with source files, usually an engine and an example applet
 * capfiles - here you can find an example .cap file. ant also creates .cap files here.
-* build.xml - contains information for ant to generate .cap file. Usually writing `ant` is enough. Only in the case of AEAD you should specify which alg you want to compile, such as `ant aegis`, otherwise acorn will be selected as default.
+* build.xml - contains information for ant to generate .cap file. Usually writing `ant` is enough. Only in the case of AEAD you should specify which alg you want to compile, for example create aegis by writing `ant aegis`, otherwise acorn will be selected as default.
 
 For all this to work, just open a command line prompt in algorithm folder and then:
 1. Make sure JC is empty (or not, whatever). Use `gp -delete 'insert-package-aid-here'` to delete.
 2. Run ant by writing `ant`. Duh. (make sure ant is present in your %PATH% environment variable or it won't work).
 3. Install .cap file by writing `gp -install capfiles/sha3.cap` or whatever algorithm your soul desires.
 
-All algorithms use the same AID for simplicity, so change them as you desire. Also the common APDU header to send is:
+All algorithms use the same AID for simplicity, so change them as you desire. Most of example applets have values hard-coded, so no need to send any real data. Sha3 likes some input though. The common APDU header to send in my examples is:
 ```` java
 CLA = B0
 INS = 61
 P1  = 0
 P2  = 0
-LC  = 0 // most of example applets have values hardcoded, so no need to send any data. Sha3 likes some input though.
+LC  = 0
 ````
 Throw some APDU to the card and watch the results! (and go get some beer from the fridge while this slowpoke actually computes the thing)
