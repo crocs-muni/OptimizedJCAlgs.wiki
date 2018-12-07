@@ -16,12 +16,12 @@ The code is split into several folders, where each folder contains sources to di
 * Sha3 - message digest
 * OpenPGP - open-source extension of PGP to compute on JavaCards
 
-There is also one other folder named "ext". This folder contains all necessary libraries and stuff for other code like GlobalPlatformPro to work. I suggest copying this folder into every other algorithm folder you will use, for simplicity.
+There is also one other folder named "_ext". This folder contains all necessary libraries and stuff for other code like GlobalPlatformPro to work. every build.xml file loads resources from _ext which is one folder above build.xml files. If you move _ext, dont forget to change your build.xml files as well.
 
 Each of the algorithm folders contains:
 * src - folder with source files, usually an engine and an example applet
 * capfiles - here you can find an example .cap file. ant also creates .cap files here.
-* build.xml - contains information for ant to generate .cap file. Usually writing `ant` is enough. Only in the case of AEAD you should specify which alg you want to compile, for example create aegis by writing `ant aegis`, otherwise acorn will be selected as default.
+* build.xml - contains information for ant to generate .cap file. Usually writing `ant` is enough. Only in the case of AEAD you should specify which alg you want to compile, for example create aegis by writing `ant aegis`, otherwise acorn will be selected as default. Or use the accompanied .bat files which deletes old applet, compiles the new .cap file and installs it on the card.
 ## Installing & running the applet
 For all this to work, just open a command line prompt in algorithm folder and then:
 1. Make sure JC is empty (or not, whatever). Use `gp -delete 'insert-package-aid-here'` to delete.
@@ -37,3 +37,16 @@ P2  = 0
 LC  = 0
 ````
 Throw some APDU to the card and watch the results! (and go get some beer from the fridge while this slowpoke actually computes the thing)
+
+In the case of OpenPGP card, AID and PKG have to be different, because of OpenPGP standard.
+To use this applet with GnuPG, use this PKG and AID when building a .cap file:
+```
+PKG: D27600012401
+AID: D2760001240102000000000000010000
+```
+```
+CLA can be 00
+INS is based on what you want to do, check the OpenPGPApplet.java for instruction codes.
+P1 and P2 depend on INS
+LC is the length of input data, followed by data itself. PIN "123" is 0x03, 0x61, 0x62, 0x63
+```
