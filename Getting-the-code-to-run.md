@@ -52,3 +52,10 @@ P2  = depends on INS
 LC  = length of input data, followed by data itself.
       PIN "123" is 0x03, 0x61, 0x62, 0x63
 ```
+
+## Profiling
+
+If you want to profile your code, check [JCProfiler](https://github.com/OpenCryptoProject/JCProfiler).
+Also, you can check my [YouTube tutorial](https://youtu.be/4eYKty6G4fg) on how to use it, because it may be a bit complex.
+
+Have fun.
