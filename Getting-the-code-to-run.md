@@ -45,8 +45,10 @@ PKG: D27600012401
 AID: D2760001240102000000000000010000
 ```
 ```
-CLA can be 00
-INS is based on what you want to do, check the OpenPGPApplet.java for instruction codes.
-P1 and P2 depend on INS
-LC is the length of input data, followed by data itself. PIN "123" is 0x03, 0x61, 0x62, 0x63
+CLA = 00, or whatever else. It is not checked.
+INS = check the OpenPGPApplet.java for instruction codes.
+P1 = depends on INS
+P2 = depends on INS
+LC = length of input data, followed by data itself.
+   PIN "123" is 0x03, 0x61, 0x62, 0x63
 ```
