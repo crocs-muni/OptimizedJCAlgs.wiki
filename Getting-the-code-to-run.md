@@ -44,7 +44,7 @@ To use this applet with GnuPG, use this PKG and AID when building a .cap file:
 PKG: D27600012401
 AID: D2760001240102000000000000010000
 ```
-``` Java
+```
 CLA = 00, or whatever else. It is not checked.
 INS = check the OpenPGPApplet.java for instruction codes.
 P1  = depends on INS
