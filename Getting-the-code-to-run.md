@@ -6,13 +6,13 @@ You should also have some tool to compile JavaCard source code to .cap applet fi
 The code is split into several folders, where each folder contains sources to different algorithm or family of algorithms:
 * PBKDF2 - key derivation
 * TWINE - symmetric block cipher
-* Zorro - symmetric block cipher (broken, careful!)
+* Zorro - symmetric block cipher (insecure, careful!)
 * AEAD - 5 authenticated encryption with associated data algorithms 
-  * ACORN - kind of slow
+  * ACORN - very slow
   * AEGIS - pretty fast
-  * ASCON - was *really* slow, now it is slow. Eh.
-  * CLOC - really fast
-  * MORUS - slow as a tortoise.
+  * ASCON - was *really* slow, now it is okay fast.
+  * CLOC - mega fast.
+  * MORUS - was *really* slow, now it is okay fast.
 * Sha3 - message digest
 * OpenPGP - open-source extension of PGP to compute on JavaCards
 
